@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字探しゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="settings-screen" class="screen active">
+            <h1>数字探しゲーム</h1>
+            <label for="grid-size">盤面の大きさ（例: 4x4）:</label>
+            <input type="number" id="grid-size" value="4" min="3" max="10">
+            
+            <label for="difficulty">難易度:</label>
+            <select id="difficulty">
+                <option value="easy">初級 (30秒)</option>
+                <option value="normal">中級 (20秒)</option>
+                <option value="hard">上級 (10秒)</option>
+            </select>
+            
+            <button id="start-button">ゲームスタート</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div id="timer-display">経過時間: 0.000秒</div>
+            <div id="countdown-display"></div>
+            <div id="game-board"></div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <h2 id="result-message"></h2>
+            <div id="result-time"></div>
+            <div id="next-button-info"></div>
+            <button id="restart-button">もう一度プレイ</button>
+        </div>
+    </div>
+
+    <audio id="success-sound" src="success.mp3" preload="auto"></audio>
+    <audio id="fail-sound" src="fail.mp3" preload="auto"></audio>
+
+    <script src="game.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

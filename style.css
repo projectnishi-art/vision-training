@@ -1,0 +1,163 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+main {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* スタート画面 */
+#start-screen .settings {
+    margin: 15px 0;
+}
+
+#start-button, #retry-button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+/* カウントダウン画面 */
+#countdown-timer {
+    font-size: 5em;
+    color: #333;
+}
+
+/* ゲーム画面 */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* プログレスバーのスタイル */
+#time-gauge {
+    width: 100%;
+    height: 25px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: none;
+    border-radius: 5px;
+    background-color: #e0e0e0;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#time-gauge::-webkit-progress-bar {
+    background-color: #e0e0e0;
+    border-radius: 5px;
+}
+
+#time-gauge::-webkit-progress-value {
+    background-color: #28a745;
+    border-radius: 5px;
+    transition: width 0.1s linear;
+}
+
+#time-gauge::-moz-progress-bar {
+    background-color: #28a745;
+    border-radius: 5px;
+    transition: width 0.1s linear;
+}
+
+/* 時間が少なくなると赤色にする */
+#time-gauge.low-time::-webkit-progress-value {
+    background-color: #dc3545;
+}
+
+#time-gauge.low-time::-moz-progress-bar {
+    background-color: #dc3545;
+}
+
+#game-grid {
+    display: grid;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+.game-button {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    border: 2px solid #ccc;
+    background-color: #e9e9e9;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 0.1s ease-in-out;
+}
+
+.game-button:hover {
+    transform: scale(1.05);
+}
+
+.game-button.correct {
+    background-color: #28a745;
+    color: white;
+}
+
+.game-button.fade-out {
+    animation: fadeOut 0.2s forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+.game-button.highlight {
+    background-color: #87ceeb;
+    color: white;
+    animation: highlight 1s infinite alternate;
+}
+
+@keyframes highlight {
+    from {
+        box-shadow: 0 0 5px #87ceeb;
+    }
+    to {
+        box-shadow: 0 0 20px #87ceeb;
+    }
+}
+
+/* 不正解時のフラッシュ */
+body.flash {
+    animation: flashRed 0.1s;
+}
+
+@keyframes flashRed {
+    from { background-color: #f0f0f0; }
+    to { background-color: #ffcccc; }
+}
+
+/* 終了画面 */
+#end-screen p {
+    font-size: 1.5em;
+}
